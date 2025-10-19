@@ -1,0 +1,70 @@
+1 Змінюємо одиницю виміру
+
+import java.util.Scanner;
+
+class Termometr {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Введіть температуру з позначкою (C або F):");
+        String input = scanner.nextLine().toUpperCase();
+
+        double value = Double.parseDouble(input.substring(0, input.length() - 1));
+        char unit = input.charAt(input.length() - 1);
+
+        if (unit == 'C') {
+            double f = (value * 9 / 5) + 32;
+            System.out.printf("%.2fC = %.2fF\n", value, f);
+        } else if (unit == 'F') {
+            double c = (value - 32) * 5 / 9;
+            System.out.printf("%.2fF = %.2fC\n", value, c);
+        } else {
+            System.out.println("Невідома одиниця температури.");
+        }
+    }
+}
+2 Довжина рядка і перша літера 
+
+import java.util.Scanner;
+
+class LineAnalyzer {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Введіть рядок:");
+        String input = scanner.nextLine();
+
+        if (!input.isEmpty()) {
+            System.out.println("Довжина рядка: " + input.length());
+            System.out.println("Перший символ: " + input.charAt(0));
+        } else {
+            System.out.println("Рядок порожній.");
+        }
+    }
+}
+
+3 Ділення та остача
+import java.util.Scanner;
+
+class DivisionAndRemainder {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Введіть число n: ");
+        int n = scanner.nextInt();
+
+        System.out.print("Введіть число m: ");
+        int m = scanner.nextInt();
+
+        if (m == 0) {
+            System.out.println("Помилка: ділення на 0 неможливе.");
+        } else {
+            int division = n / m;
+            int remainder = n % m;
+
+            System.out.println("Результат ділення: " + n + " / " + m + " = " + division);
+            System.out.println("Остача від ділення: " + n + " % " + m + " = " + remainder);
+        }
+    }
+}
+
+
+
